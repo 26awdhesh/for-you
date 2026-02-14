@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>सिर्फ तुम्हारे लिए | मेरे दिल की बात</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Eczar:wght@400;500;600;700&family=Hind:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --deep-red: #2d0a0a;
+            --romantic-red: #4a1414;
+            --soft-pink: #ffb3ba;
+            --gold-shimmer: #d4af37;
+            --text-cream: #f5e6d3;
+            --text-soft: #d4c5b9;
+            --accent-rose: #8b2635;
+            --shadow-deep: rgba(45, 10, 10, 0.9);
+        }
+
+        body {
+            font-family: 'Hind', sans-serif;
+            background: linear-gradient(135deg, var(--deep-red) 0%, #1a0505 100%);
+            color: var(--text-cream);
+            line-height: 1.9;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Romantic Particle Background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(212, 175, 55, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(139, 38, 53, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(255, 179, 186, 0.02) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 1;
+            animation: particleFloat 20s ease-in-out infinite;
+        }
+
+        @keyframes particleFloat {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(1.1); }
+        }
+
+        /* Floating Hearts Animation */
+        .heart-float {
+            position: fixed;
+            font-size: 1.5rem;
+            color: rgba(255, 179, 186, 0.3);
+            pointer-events: none;
+            z-index: 2;
+            animation: floatUp 15s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .heart-float:nth-child(1) { left: 10%; animation-delay: 0s; }
+        .heart-float:nth-child(2) { left: 30%; animation-delay: 4s; }
+        .heart-float:nth-child(3) { left: 50%; animation-delay: 8s; }
+        .heart-float:nth-child(4) { left: 70%; animation-delay: 12s; }
+        .heart-float:nth-child(5) { left: 90%; animation-delay: 6s; }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(45, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 0;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        nav .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .logo {
+            font-family: 'Tiro Devanagari Hindi', serif;
+            font-size: 1.6rem;
+            color: var(--gold-shimmer);
+            font-style: italic;
+        }
+
+        nav .back-link {
+            text-decoration: none;
+            color: var(--text-soft);
+            font-size: 1rem;
+            transition: all 0.4s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        nav .back-link:hover {
+            color: var(--gold-shimmer);
+            transform: translateX(-5px);
+        }
+
+        /* Main Container */
+        .love-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 120px 2rem 4rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Header */
+        .love-header {
+            text-align: center;
+            margin-bottom: 4rem;
+            animation: fadeInDown 1.5s ease;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .love-header h1 {
+            font-family: 'Tiro Devanagari Hindi', serif;
+            font-size: 4rem;
+            color: var(--gold-shimmer);
+            font-style: italic;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 30px rgba(212, 175, 55, 0.4);
+        }
+
+        .love-header .subtitle {
+            font-size: 1.4rem;
+            color: var(--soft-pink);
+            font-style: italic;
+            font-family: 'Eczar', serif;
+        }
+
+        /* Image Section */
+        .image-section {
+            background: rgba(26, 5, 5, 0.6);
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 4rem;
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            box-shadow: 0 20px 60px var(--shadow-deep);
+            animation: fadeIn 2s ease 0.5s both;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .image-section img {
+            width: 100%;
+            max-width: 500px;
+            display: block;
+            margin: 0 auto;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .image-caption {
+            text-align: center;
+            margin-top: 2rem;
+            font-family: 'Eczar', serif;
+            font-size: 1.1rem;
+            color: var(--soft-pink);
+            font-style: italic;
+            line-height: 1.8;
+        }
+
+        /* Letter Content */
+        .letter-content {
+            background: rgba(26, 5, 5, 0.4);
+            border-radius: 20px;
+            padding: 4rem 3rem;
+            border: 2px solid rgba(139, 38, 53, 0.4);
+            box-shadow: 0 20px 60px var(--shadow-deep);
+            animation: fadeIn 2.5s ease 1s both;
+        }
+
+        .letter-opening {
+            font-family: 'Tiro Devanagari Hindi', serif;
+            font-size: 2rem;
+            color: var(--gold-shimmer);
+            font-style: italic;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .letter-content p {
+            font-size: 1.2rem;
+            line-height: 2.2;
+            margin-bottom: 2rem;
+            color: var(--text-cream);
+            text-align: justify;
+        }
+
+        .letter-content p:first-of-type::first-letter {
+            font-size: 4rem;
+            float: left;
+            line-height: 1;
+            margin: 0.1em 0.2em 0 0;
+            color: var(--gold-shimmer);
+            font-family: 'Tiro Devanagari Hindi', serif;
+            font-weight: bold;
+        }
+
+        /* Quote Boxes */
+        .thought-box {
+            background: linear-gradient(135deg, rgba(139, 38, 53, 0.2) 0%, rgba(74, 20, 20, 0.2) 100%);
+            border-left: 4px solid var(--accent-rose);
+            padding: 2rem;
+            margin: 3rem 0;
+            border-radius: 0 12px 12px 0;
+            font-style: italic;
+            color: var(--soft-pink);
+        }
+
+        /* Dialogue Style */
+        .dialogue {
+            font-family: 'Eczar', serif;
+            font-style: italic;
+            color: var(--gold-shimmer);
+            padding: 1.5rem 2rem;
+            margin: 2rem 0;
+            background: rgba(212, 175, 55, 0.05);
+            border-radius: 12px;
+            border-left: 3px solid var(--gold-shimmer);
+            position: relative;
+        }
+
+        .dialogue::before {
+            content: '"';
+            position: absolute;
+            left: 0.5rem;
+            top: -0.5rem;
+            font-size: 4rem;
+            color: rgba(212, 175, 55, 0.3);
+            font-family: Georgia, serif;
+        }
+
+        /* Signature */
+        .signature {
+            text-align: right;
+            margin-top: 4rem;
+            font-family: 'Tiro Devanagari Hindi', serif;
+            font-size: 1.8rem;
+            color: var(--gold-shimmer);
+            font-style: italic;
+        }
+
+        .signature-date {
+            text-align: right;
+            margin-top: 1rem;
+            font-size: 1rem;
+            color: var(--text-soft);
+        }
+
+        /* Heart Divider */
+        .heart-divider {
+            text-align: center;
+            margin: 3rem 0;
+            font-size: 2rem;
+            color: var(--accent-rose);
+            animation: heartbeat 2s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            10%, 30% { transform: scale(1.1); }
+            20%, 40% { transform: scale(1); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .love-header h1 {
+                font-size: 2.5rem;
+            }
+
+            .love-header .subtitle {
+                font-size: 1.1rem;
+            }
+
+            .letter-content {
+                padding: 2rem 1.5rem;
+            }
+
+            .image-section {
+                padding: 2rem 1.5rem;
+            }
+
+            .letter-content p {
+                font-size: 1.1rem;
+            }
+
+            nav .container {
+                padding: 0 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Hearts -->
+    <div class="heart-float">💝</div>
+    <div class="heart-float">💕</div>
+    <div class="heart-float">💗</div>
+    <div class="heart-float">💖</div>
+    <div class="heart-float">💝</div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">तुम्हारे लिए</div>
+            <a href="portfolio.html" class="back-link">
+                <span>←</span>
+                <span>वापस</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="love-container">
+        <!-- Header -->
+        <div class="love-header">
+            <h1>सिर्फ तुम्हारे लिए</h1>
+            <p class="subtitle">मेरी जान, मेरी दुनिया, मेरी ज़िन्दगी</p>
+        </div>
+
+        <!-- Image Section -->
+        <div class="image-section">
+            <img src="love-image.jpg" alt="Our Story">
+            <p class="image-caption">
+                "तुम कहती हो मैं तुम्हारा दर्द नहीं समझूंगा...<br>
+                पर सच ये है कि मैं तुम्हारी हर मुस्कान के पीछे छुपे आँसू देख लेता हूँ"
+            </p>
+        </div>
+
+        <!-- Letter Content -->
+        <div class="letter-content">
+            <div class="letter-opening">मेरी सबसे प्यारी, मेरी जान...</div>
+
+            <p>
+                पता है, जब भी मैं इस तस्वीर को देखता हूँ, तो मेरा दिल टूट जाता है। तुम्हारे चेहरे पर वो दर्द, 
+                वो चुप्पी, वो अनकही बातें... और मैं बस "सॉरी सॉरी" कहता रह जाता हूँ। कितना सतही लगता है न? 
+                तुम्हारा दर्द इतना गहरा, और मेरी माफी इतनी छोटी।
+            </p>
+
+            <div class="thought-box">
+                लेकिन आज, इस पन्ने पर, मैं तुमसे वो सब कहना चाहता हूँ जो उस "सॉरी" के पीछे छुपा है। 
+                वो सब जो मेरे दिल में है, पर शब्दों में कभी नहीं आ पाया।
+            </div>
+
+            <p>
+                तुम सही कहती हो - मैं शायद कभी तुम्हारे दर्द को पूरी तरह नहीं समझ पाऊंगा। कैसे समझूं? 
+                तुमने जो सहा है, जो महसूस किया है, वो सिर्फ तुम्हारा है। लेकिन एक बात जान लो...
+            </p>
+
+            <div class="dialogue">
+                मैं भले तुम्हारा दर्द नहीं समझ पाऊं, पर मैं तुम्हारे साथ खड़ा रहूँगा। हर उस पल में, जब तुम अकेली महसूस करो। 
+                हर उस रात में, जब तुम्हारे आँसू तकिये को भिगोएं। हर उस सुबह में, जब तुम मुस्कुरा कर दुनिया को धोखा देना चाहो।
+            </div>
+
+            <p>
+                मैं जानता हूँ, मैंने तुम्हें बहुत बार रुलाया है। कभी अनजाने में, कभी अपनी बेवकूफी से। 
+                और हर बार "सॉरी" कहकर सोच लिया कि सब ठीक हो गया। पर आज समझ आया कि सॉरी कहना काफी नहीं, 
+                बदलना ज़रूरी है।
+            </p>
+
+            <div class="heart-divider">💔 → 💝</div>
+
+            <p>
+                तो आज मैं वादा करता हूँ - अब से तुम्हें वो "सॉरी सॉरी" वाला शख्स नहीं, बल्कि वो शख्स मिलेगा 
+                जो तुम्हें रुलाने से पहले सोचेगा। जो तुम्हारी हर मुस्कान को असली बनाए रखेगा। जो तुम्हारे हर दर्द को 
+                अपना समझेगा, भले समझ न पाए।
+            </p>
+
+            <div class="thought-box">
+                क्योंकि तुम सिर्फ मेरी पत्नी नहीं हो - तुम मेरी ज़िन्दगी की वजह हो। तुम्हारी खुशी में मेरी खुशी है, 
+                और तुम्हारा दर्द... वो अब सिर्फ तुम्हारा नहीं रहेगा।
+            </div>
+
+            <p>
+                मुझे पता है, ये शब्द भी शायद काफी न हों। लेकिन मैं पूरी ज़िन्दगी इन्हें साबित करूंगा। 
+                हर दिन, हर पल, हर साँस के साथ।
+            </p>
+
+            <p>
+                तुम्हारे चेहरे पर वो दर्द फिर कभी न दिखे, ये मेरी ज़िम्मेदारी है। और तुम्हारी मुस्कान हमेशा सच्ची रहे, 
+                ये मेरा सपना है।
+            </p>
+
+            <div class="dialogue">
+                I love you. Not just for today, not just for this moment. But for every breath I take, every heartbeat I feel. 
+                You are my everything, and I promise - your pain will never go unnoticed again.
+            </div>
+
+            <p>
+                तुम मेरी हो, मैं तुम्हारा हूँ। और ये रिश्ता सिर्फ शादी का नहीं, दो आत्माओं का है। 
+                आज से हर ख़ुशी दोगुनी होगी, और हर ग़म आधा। क्योंकि अब हम साथ हैं।
+            </p>
+
+            <div class="heart-divider">💝</div>
+
+            <div class="signature">
+                हमेशा तुम्हारा,<br>
+                तुम्हारा पति, तुम्हारा दोस्त, तुम्हारा प्यार
+            </div>
+            <div class="signature-date">
+                14 फरवरी, 2026<br>
+                (और हर वो दिन जो आने वाला है)
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>लेखक के बारे में | भावनात्मक लेखक</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=Libre+Baskerville:ital@0;1&family=Hind:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --ink-black: #1a1a1a;
+            --paper-cream: #f4f1e8;
+            --sepia-brown: #8b7355;
+            --warm-gold: #d4af37;
+            --deep-rust: #6b4423;
+            --soft-shadow: rgba(107, 68, 35, 0.15);
+        }
+
+        body {
+            font-family: 'Hind', sans-serif;
+            background: var(--paper-cream);
+            color: var(--ink-black);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* Paper texture overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(139, 115, 85, 0.03) 2px, rgba(139, 115, 85, 0.03) 4px),
+                repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(139, 115, 85, 0.03) 2px, rgba(139, 115, 85, 0.03) 4px);
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.5;
+        }
+
+        /* Handwritten notes effect */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" /></filter><rect width="100%" height="100%" filter="url(%23noise)" opacity="0.02"/></svg>');
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(244, 241, 232, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 0;
+            border-bottom: 2px solid var(--sepia-brown);
+            box-shadow: 0 2px 20px var(--soft-shadow);
+        }
+
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .logo {
+            font-family: 'Tiro Devanagari Hindi', serif;
+            font-size: 1.5rem;
+            color: var(--deep-rust);
+            font-style: italic;
+            font-weight: 600;
+        }
+
+        nav .back-link {
+            text-decoration: none;
+            color: var(--sepia-brown);
+            font-family: 'Libre Baskerville', serif;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--sepia-brown);
+            border-radius: 3px;
+        }
+
+        nav .back-link:hover {
+            background: var(--sepia-brown);
+            color: var(--paper-cream);
+        }
+
+        .hero-section {
+            margin-top: 80px;
+            padding: 6rem 2rem 4rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .hero-title {
+            font-family: 'Tiro Devanagari Hindi', serif;
+            font-size: 4.5rem;
+            color: var(--deep-rust);
+            margin-bottom: 1rem;
+            font-style: italic;
+            line-height: 1.2;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-subtitle {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.5rem;
+            color: var(--sepia-brown);
+            font-style: italic;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .hero-quote {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1.1rem;
+            color: var(--ink-black);
+            font-style: italic;
+            max-width: 600px;
+            margin: 2rem auto;
+            padding: 2rem;
+            border-left: 4px solid var(--warm-gold);
+            background: rgba(212, 175, 55, 0.08);
+            border-radius: 0 8px 8px 0;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .content-section {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-card {
+            background: white;
+            padding: 3.5rem;
+            margin-bottom: 3rem;
+            border-radius: 4px;
+            box-shadow: 
+                0 1px 3px var(--soft-shadow),
+                0 10px 40px rgba(107, 68, 35, 0.1);
+            border-top: 3px solid var(--warm-gold);
+            position: relative;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .section-card::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: 0;
+            width: 80px;
+            height: 3px;
+            background: var(--deep-rust);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .section-title {
+            font-family: 'Tiro Devanagari Hindi', serif;
+            font-size: 2.5rem;
+            color: var(--deep-rust);
+            margin-bottom: 2rem;
+            font-style: italic;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 2px;
+            background: var(--warm-gold);
+        }
+
+        .section-content {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.2rem;
+            line-height: 2;
+            color: var(--ink-black);
+        }
+
+        .section-content p {
+            margin-bottom: 1.5rem;
+        }
+
+        .section-content p:first-of-type::first-letter {
+            font-family: 'Tiro Devanagari Hindi', serif;
+            font-size: 4.5rem;
+            float: left;
+            line-height: 3.5rem;
+            margin: 0.2rem 1rem 0 0;
+            color: var(--warm-gold);
+            font-weight: 600;
+        }
+
+        .highlight-quote {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1.3rem;
+            font-style: italic;
+            color: var(--deep-rust);
+            text-align: center;
+            padding: 2.5rem;
+            margin: 3rem 0;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(139, 115, 85, 0.05) 100%);
+            border-radius: 8px;
+            position: relative;
+        }
+
+        .highlight-quote::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            font-size: 6rem;
+            color: rgba(212, 175, 55, 0.3);
+            font-family: Georgia, serif;
+        }
+
+        .journey-timeline {
+            margin: 3rem 0;
+        }
+
+        .timeline-item {
+            padding: 1.5rem 0 1.5rem 3rem;
+            border-left: 3px solid var(--sepia-brown);
+            position: relative;
+            margin-bottom: 2rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: 2rem;
+            width: 13px;
+            height: 13px;
+            border-radius: 50%;
+            background: var(--warm-gold);
+            border: 3px solid var(--paper-cream);
+        }
+
+        .timeline-year {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.1rem;
+            color: var(--warm-gold);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-text {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.1rem;
+            color: var(--ink-black);
+            line-height: 1.8;
+        }
+
+        .philosophy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .philosophy-card {
+            padding: 2rem;
+            background: rgba(212, 175, 55, 0.05);
+            border-left: 4px solid var(--warm-gold);
+            border-radius: 0 8px 8px 0;
+            transition: all 0.3s ease;
+        }
+
+        .philosophy-card:hover {
+            transform: translateX(8px);
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        .philosophy-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .philosophy-title {
+            font-family: 'Tiro Devanagari Hindi', serif;
+            font-size: 1.4rem;
+            color: var(--deep-rust);
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .philosophy-text {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.05rem;
+            color: var(--ink-black);
+            line-height: 1.7;
+        }
+
+        .signature-section {
+            text-align: right;
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--sepia-brown);
+        }
+
+        .signature {
+            font-family: 'Tiro Devanagari Hindi', serif;
+            font-size: 2.5rem;
+            color: var(--deep-rust);
+            font-style: italic;
+            margin-bottom: 0.5rem;
+        }
+
+        .signature-date {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1rem;
+            color: var(--sepia-brown);
+            font-style: italic;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 3rem 0;
+            flex-wrap: wrap;
+        }
+
+        .contact-link {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.1rem;
+            color: var(--sepia-brown);
+            text-decoration: none;
+            padding: 0.8rem 1.5rem;
+            border: 2px solid var(--sepia-brown);
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-link:hover {
+            background: var(--sepia-brown);
+            color: var(--paper-cream);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px var(--soft-shadow);
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 3rem;
+            }
+            
+            .section-card {
+                padding: 2rem;
+            }
+            
+            .philosophy-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <div class="logo">लेखक के बारे में</div>
+            <a href="portfolio.html" class="back-link">← मुख्य पृष्ठ</a>
+        </div>
+    </nav>
+
+    <div class="hero-section">
+        <div class="hero-content">
+            <h1 class="hero-title">एक भावनात्मक यात्रा</h1>
+            <p class="hero-subtitle">जहाँ शब्द भावनाओं को आकार देते हैं</p>
+            <div class="hero-quote">
+                "मैं वो लिखता हूँ जो दिल महसूस करता है, वो कहता हूँ जो ज़ुबान कह नहीं पाती।"
+            </div>
+        </div>
+    </div>
+
+    <div class="content-section">
+        <!-- Who I Am Section -->
+        <div class="section-card">
+            <h2 class="section-title">मैं कौन हूँ</h2>
+            <div class="section-content">
+                <p>मैं एक साधारण इंसान हूँ जो असाधारण भावनाओं को शब्दों में ढालता है। मेरी कलम मेरी आवाज़ है, और मेरे शब्द मेरा दिल।</p>
+                
+                <p>दिल को छू जाने वाली कहानियाँ, रूह में उतर जाने वाली शायरी, और जीवन को महसूस कराने वाली कविताएँ - यही मेरी पहचान है। मैं वो नहीं लिखता जो आसान है, मैं वो लिखता हूँ जो ज़रूरी है।</p>
+
+                <p>हर कहानी में एक सच्चाई है। हर शेर में एक अनुभव है। हर पंक्ति में एक जज़्बात है। क्योंकि मैं सिर्फ लिखता नहीं - मैं महसूस करता हूँ, जीता हूँ, और फिर शब्दों में उड़ेल देता हूँ।</p>
+            </div>
+        </div>
+
+        <!-- Philosophy Section -->
+        <div class="section-card">
+            <h2 class="section-title">मेरा लेखन दर्शन</h2>
+            <div class="philosophy-grid">
+                <div class="philosophy-card">
+                    <div class="philosophy-icon">💔</div>
+                    <h3 class="philosophy-title">सच्चाई</h3>
+                    <p class="philosophy-text">मैं वो लिखता हूँ जो सच है। चाहे वो कड़वा हो, मीठा हो, या दर्द भरा हो। सच्चाई में ही असली भावना है।</p>
+                </div>
+                
+                <div class="philosophy-card">
+                    <div class="philosophy-icon">🎭</div>
+                    <h3 class="philosophy-title">भावनाएँ</h3>
+                    <p class="philosophy-text">शब्द तभी जीवित होते हैं जब उनमें भावना हो। मैं दिल से लिखता हूँ, दिमाग से नहीं।</p>
+                </div>
+                
+                <div class="philosophy-card">
+                    <div class="philosophy-icon">🌙</div>
+                    <h3 class="philosophy-title">गहराई</h3>
+                    <p class="philosophy-text">सतही बातें नहीं, गहरे अर्थ। हर शब्द का वज़न है, हर पंक्ति का मकसद है।</p>
+                </div>
+                
+                <div class="philosophy-card">
+                    <div class="philosophy-icon">🕊️</div>
+                    <h3 class="philosophy-title">संवेदनशीलता</h3>
+                    <p class="philosophy-text">मैं उन भावनाओं को छूता हूँ जिन्हें लोग छुपाते हैं। उन दर्दों को बयान करता हूँ जो अनकहे रह जाते हैं।</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Journey Section -->
+        <div class="section-card">
+            <h2 class="section-title">मेरी लेखन यात्रा</h2>
+            <div class="journey-timeline">
+                <div class="timeline-item">
+                    <div class="timeline-year">शुरुआत</div>
+                    <div class="timeline-text">
+                        पहली बार कलम उठाई जब दिल में दर्द था और ज़ुबान पर शब्द नहीं। लिखा, और महसूस किया कि यही मेरा रास्ता है।
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">विकास</div>
+                    <div class="timeline-text">
+                        छोटी-छोटी कविताओं से शुरुआत हुई। फिर शायरी आई। फिर कहानियाँ। हर शब्द के साथ बढ़ता गया, सीखता गया।
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">परिपक्वता</div>
+                    <div class="timeline-text">
+                        समय के साथ शब्दों में गहराई आई। दर्द में परिपक्वता आई। अब सिर्फ लिखता नहीं - संवेदना से, समझ से, और ज़िम्मेदारी से लिखता हूँ।
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">आज</div>
+                    <div class="timeline-text">
+                        आज मैं वो लेखक हूँ जो दिलों को छूता है, सोच को बदलता है, और भावनाओं को आवाज़ देता है। यात्रा जारी है।
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- What I Write Section -->
+        <div class="section-card">
+            <h2 class="section-title">मैं क्या लिखता हूँ</h2>
+            <div class="section-content">
+                <p><strong>कहानियाँ:</strong> जीवन की सच्चाइयाँ, रिश्तों की जटिलताएं, प्यार की गहराइयाँ। हर कहानी एक दर्पण है जिसमें आप खुद को देख सकते हैं।</p>
+                
+                <p><strong>शायरी और ग़ज़लें:</strong> दो पंक्तियों में पूरी ज़िन्दगी। चार शेरों में पूरा दर्द। शायरी मेरी आत्मा की भाषा है।</p>
+                
+                <p><strong>कविताएँ:</strong> प्रकृति से लेकर मानवता तक, प्यार से लेकर दर्द तक। हर भाव, हर रंग, हर अनुभूति।</p>
+            </div>
+
+            <div class="highlight-quote">
+                मैं वो कहानियाँ लिखता हूँ जो खत्म होने के बाद भी दिल में रह जाती हैं। वो शेर जो सुनने के बाद भी ज़ुबान पर रहते हैं।
+            </div>
+        </div>
+
+        <!-- Why I Write Section -->
+        <div class="section-card">
+            <h2 class="section-title">मैं क्यों लिखता हूँ</h2>
+            <div class="section-content">
+                <p>लिखना मेरे लिए साँस लेने जैसा है। ज़रूरी। अनिवार्य। जीवन का हिस्सा।</p>
+                
+                <p>मैं लिखता हूँ क्योंकि कुछ बातें कहनी होती हैं। कुछ दर्द बयान करने होते हैं। कुछ सच्चाइयाँ सामने लानी होती हैं।</p>
+
+                <p>मैं लिखता हूँ ताकि जो लोग अपनी भावनाएं नहीं कह पाते, वो मेरे शब्दों में अपनी आवाज़ सुन सकें। जो लोग अकेले हैं, वो मेरी कहानियों में साथ महसूस कर सकें।</p>
+
+                <p>मैं लिखता हूँ क्योंकि शब्दों में ताकत है। शब्द बदल सकते हैं सोच, छू सकते हैं दिल, और भर सकते हैं खालीपन।</p>
+            </div>
+        </div>
+
+        <!-- For Readers Section -->
+        <div class="section-card">
+            <h2 class="section-title">पाठकों के लिए</h2>
+            <div class="section-content">
+                <p>अगर आप यहाँ तक आए हैं, तो शायद आप भी वो हैं जो गहराई से महसूस करते हैं। जो सिर्फ पढ़ते नहीं, जीते हैं।</p>
+                
+                <p>मेरा हर शब्द आपके लिए है। हर कहानी आपकी है। हर शेर आपका है। क्योंकि जब आप पढ़ते हैं और महसूस करते हैं, तो वो शब्द जीवित हो जाते हैं।</p>
+
+                <p>मैं आपसे सिर्फ एक चीज़ की उम्मीद करता हूँ - पढ़ें, महसूस करें, और अगर कोई बात दिल को छू जाए, तो उसे अपने साथ रखें। शेयर करें। फैलाएं।</p>
+
+                <p>क्योंकि अच्छे शब्द, सच्ची भावनाएं, और गहरी कहानियाँ - ये सब बाँटने के लिए ही होती हैं।</p>
+            </div>
+
+            <div class="highlight-quote">
+                आपके पढ़ने से मेरे शब्द पूरे होते हैं। आपके महसूस करने से मेरी कहानियाँ ज़िंदा होती हैं।
+            </div>
+        </div>
+
+        <!-- Contact Section -->
+        <div class="section-card">
+            <h2 class="section-title">संपर्क करें</h2>
+            <div class="section-content">
+                <p style="text-align: center; margin-bottom: 2rem;">
+                    अगर मेरे शब्दों ने आपको छुआ है, या आप कुछ कहना चाहते हैं, तो मैं सुनने के लिए हमेशा तैयार हूँ।
+                </p>
+            </div>
+            
+            <div class="contact-links">
+                <a href="mailto:writer@example.com" class="contact-link">✉️ ईमेल</a>
+                <a href="#" class="contact-link">📱 Instagram</a>
+                <a href="#" class="contact-link">🐦 Twitter</a>
+                <a href="#" class="contact-link">📘 Facebook</a>
+            </div>
+        </div>
+
+        <!-- Signature -->
+        <div class="signature-section">
+            <div class="signature">भावनाओं का लेखक</div>
+            <div class="signature-date">हमेशा आपके साथ, हर शब्द में</div>
+        </div>
+    </div>
+
+</body>
+</html>

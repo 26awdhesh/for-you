@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>खोई यादों का संग्रहालय | गुमशुदा प्रेम की कहानियाँ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Eczar:wght@400;500;600;700&family=Hind:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #0a0a0a;
+            --secondary-dark: #1a1a1a;
+            --accent-dark: #2a2520;
+            --text-primary: #d4c5b9;
+            --text-secondary: #a89584;
+            --text-muted: #6d5d4d;
+            --accent-gold: #d4af37;
+            --accent-rust: #8b4513;
+            --shadow-heavy: rgba(0, 0, 0, 0.8);
+            --overlay: rgba(10, 10, 10, 0.85);
+        }
+
+        body {
+            font-family: 'Hind', sans-serif;
+            background: var(--primary-dark);
+            color: var(--text-primary);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 0;
+            border-bottom: 1px solid rgba(212, 197, 185, 0.1);
+        }
+
+        nav .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .logo {
+            font-family: 'Tiro Devanagari Hindi', serif;
+            font-size: 1.6rem;
+            color: var(--accent-gold);
+            font-style: italic;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 3rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 1rem;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--accent-gold);
+            transition: width 0.4s ease;
+        }
+
+        nav a:hover {
+            color: var(--accent-gold);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section with Video */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .video-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .video-background video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.3;
+            filter: grayscale(100%) contrast(1.2);
+        }
+
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                to bottom,
+                rgba(10, 10, 10, 0.7) 0%,
+                rgba(10, 10, 10, 0.85) 50%,
+                rgba(10, 10, 10, 0.95) 100%
+            );
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            max-width: 900px;
+            padding: 2rem;
+            animation: fadeInUp 1.5s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-content h1 {
+            font-family: 'Tiro Devanagari Hindi', serif;
+            font-size: 4.5rem;
+            font-weight: 400;
+            margin-bottom: 1.5rem;
+            color: var(--accent-gold);
+            line-height: 1.3;
+            font-style: italic;
+            text-shadow: 2px 2px 20px rgba(0, 0, 0, 0.9);
+            animation: fadeInUp 1.5s ease-out 0.3s both;
+        }
+
+        .hero-subtitle {
+            font-family: 'Eczar', serif;
+            font-size: 1.6rem;
+            color: var(--text-primary);
+            margin-bottom: 2rem;
+            font-weight: 300;
+            line-height: 1.6;
+            animation: fadeInUp 1.5s ease-out 0.6s both;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.9;
+            animation: fadeInUp 1.5s ease-out 0.9s both;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 3rem;
+            background: transparent;
+            border: 2px solid var(--accent-gold);
+            color: var(--accent-gold);
+            text-decoration: none;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            transition: all 0.4s ease;
+            animation: fadeInUp 1.5s ease-out 1.2s both;
+        }
+
+        .cta-button:hover {
+            background: var(--accent-gold);
+            color: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        /* Section Styling */
+        section {
+            padding: 6rem 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Tiro Devanagari Hindi', serif;
+            font-size: 3rem;
+            color: var(--accent-gold);
+            margin-bottom: 1rem;
+            font-style: italic;
+            text-align: center;
+        }
+
+        .section-subtitle {
+            font-family: 'Eczar', serif;
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            text-align: center;
+            margin-bottom: 4rem;
+            font-weight: 300;
+        }
+
+        /* Bio Section */
+        .bio-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .bio-image {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px var(--shadow-heavy);
+        }
+
+        .bio-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.2) 0%, rgba(139, 69, 19, 0.2) 100%);
+            z-index: 1;
+            transition: opacity 0.4s ease;
+        }
+
+        .bio-image:hover::before {
+            opacity: 0;
+        }
+
+        .bio-image img {
+            width: 100%;
+            height: 600px;
+            object-fit: cover;
+            filter: grayscale(40%) contrast(1.1);
+            transition: transform 0.6s ease, filter 0.6s ease;
+        }
+
+        .bio-image:hover img {
+            transform: scale(1.05);
+            filter: grayscale(0%) contrast(1);
+        }
+
+        .bio-text h3 {
+            font-family: 'Tiro Devanagari Hindi', serif;
+            font-size: 2.2rem;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .bio-text p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            line-height: 2;
+        }
+
+        .bio-quote {
+            border-left: 3px solid var(--accent-gold);
+            padding-left: 2rem;
+            margin: 2rem 0;
+            font-family: 'Eczar', serif;
+            font-size: 1.3rem;
+            font-style: italic;
+            color: var(--accent-gold);
+            line-height: 1.8;
+        }
+
+        /* Gallery Section */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: 0 10px 40px var(--shadow-heavy);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(212, 175, 55, 0.2);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            filter: grayscale(60%) contrast(1.2);
+            transition: filter 0.4s ease, transform 0.6s ease;
+        }
+
+        .gallery-item:hover img {
+            filter: grayscale(20%) contrast(1.1);
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 2rem;
+            background: linear-gradient(to top, rgba(10, 10, 10, 0.95) 0%, transparent 100%);
+            transform: translateY(100%);
+            transition: transform 0.4s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        .gallery-overlay h4 {
+            font-family: 'Eczar', serif;
+            font-size: 1.3rem;
+            color: var(--accent-gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .gallery-overlay p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+
+        /* Writings Section */
+        .writings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .writing-card {
+            background: var(--secondary-dark);
+            border-radius: 20px;
+            padding: 2.5rem;
+            border: 1px solid rgba(212, 197, 185, 0.1);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .writing-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-gold) 0%, var(--accent-rust) 100%);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .writing-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .writing-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 50px rgba(212, 175, 55, 0.15);
+            border-color: rgba(212, 175, 55, 0.3);
+        }
+
+        .category-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            display: block;
+            filter: grayscale(20%) opacity(0.9);
+            transition: all 0.4s ease;
+        }
+
+        .writing-card:hover .category-icon {
+            transform: scale(1.1) rotate(5deg);
+            filter: grayscale(0%) opacity(1);
+        }
+
+        .writing-card h3 {
+            font-family: 'Tiro Devanagari Hindi', serif;
+            font-size: 1.8rem;
+            color: var(--accent-gold);
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .writing-card p {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            line-height: 1.9;
+            margin-bottom: 1.5rem;
+        }
+
+        .read-more {
+            color: var(--accent-gold);
+            text-decoration: none;
+            font-family: 'Eczar', serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .read-more:hover {
+            transform: translateX(5px);
+            text-decoration: underline;
+        }
+
+        /* Literature Categories */
+        .literature-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .category-card {
+            background: linear-gradient(135deg, var(--accent-dark) 0%, var(--secondary-dark) 100%);
+            padding: 2.5rem;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid rgba(212, 197, 185, 0.1);
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            transform: scale(1.05);
+            border-color: var(--accent-gold);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.2);
+        }
+
+        .category-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .category-card h4 {
+            font-family: 'Tiro Devanagari Hindi', serif;
+            font-size: 1.6rem;
+            color: var(--accent-gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .category-card p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--secondary-dark);
+            padding: 3rem;
+            text-align: center;
+            border-top: 1px solid rgba(212, 197, 185, 0.1);
+            margin-top: 4rem;
+        }
+
+        footer p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .social-links {
+            margin-top: 1.5rem;
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+        }
+
+        .social-links a {
+            color: var(--text-secondary);
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--accent-gold);
+            transform: translateY(-3px);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav .container {
+                padding: 0 1.5rem;
+            }
+
+            nav ul {
+                gap: 1.5rem;
+                font-size: 0.9rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2.8rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+
+            .bio-container {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .writings-grid {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 4rem 1.5rem;
+            }
+        }
+
+        /* Scroll reveal animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hidden Heart Icon - Secret Link */
+        .secret-heart {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .secret-heart a {
+            font-size: 1.2rem;
+            opacity: 0.3;
+            transition: all 0.6s ease;
+            filter: grayscale(100%);
+        }
+
+        .secret-heart a:hover {
+            opacity: 1;
+            filter: grayscale(0%);
+            transform: scale(1.3);
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.8);
+        }
+
+        .secret-heart::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: var(--accent-gold);
+            transition: width 0.4s ease;
+        }
+
+        .secret-heart:hover::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">खोई यादों का दफ़्तर</div>
+            <ul>
+                <li><a href="#home">मुख्य पृष्ठ</a></li>
+                <li><a href="about.html">लेखक</a></li>
+                <li><a href="#bio">मेरी कहानी</a></li>
+                <li><a href="#gallery">स्मृतियाँ</a></li>
+                <li><a href="#writings">रचनाएँ</a></li>
+                <li><a href="#literature">साहित्य</a></li>
+                <li class="secret-heart"><a href="love-letter.html" title="सिर्फ तुम्हारे लिए">💝</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="video-background">
+            <video autoplay muted loop playsinline>
+                <source src="https://cdn.pixabay.com/video/2020/03/28/33602-403018430_large.mp4" type="video/mp4">
+            </video>
+        </div>
+        <div class="video-overlay"></div>
+        <div class="hero-content">
+            <h1>वो प्रेम जो कभी पूरा ना हो सका</h1>
+            <p class="hero-subtitle">यादों के उस गलियारे में, जहाँ हर पल एक ज़ख्म है<br>और हर साँस एक अधूरी कहानी</p>
+            <p class="hero-description">
+                मैं वो लेखक हूँ जो भावनाओं में जीता हूँ, जो हर दर्द को शब्दों में ढालता हूँ। 
+                मेरी कलम वो कब्र है जहाँ खोए हुए प्रेम की यादें दफन हैं। यहाँ आइए, 
+                डूबिए उन गहरी स्मृतियों में जो कभी मेरी थीं, और अब सिर्फ कागज़ पर हैं।
+            </p>
+            <a href="#writings" class="cta-button">मेरी रचनाओं में खो जाएँ</a>
+        </div>
+    </section>
+
+    <!-- Bio Section -->
+    <section id="bio" class="fade-in">
+        <h2 class="section-title">मेरा खाता-बही | अतीत की डायरी</h2>
+        <p class="section-subtitle">जब दिल टूटा, तो कलम उठा ली</p>
+        
+        <div class="bio-container">
+            <div class="bio-image">
+                <img src="https://images.unsplash.com/photo-1499728603263-13726abce5fd?w=800&q=80" alt="अकेला विचारक">
+            </div>
+            <div class="bio-text">
+                <h3>वो शख्स जो प्रेम में हारकर लिखने लगा</h3>
+                <p>
+                    मैं कोई महान लेखक नहीं, सिर्फ एक टूटा हुआ दिल हूँ जो अपनी कहानी कहने की कोशिश कर रहा है। 
+                    मेरी ज़िन्दगी में प्रेम आया, ठहरा नहीं, और चला गया - लेकिन छोड़ गया ढेरों यादें, 
+                    अनगिनत आंसू, और एक कलम जो अब रुकती नहीं।
+                </p>
+                <p>
+                    हर शेर, हर गज़ल, हर कहानी - ये सब वो पन्ने हैं जो मेरे दिल से निकले हैं। 
+                    यहाँ कोई खुशी नहीं, सिर्फ दर्द है। कोई उम्मीद नहीं, सिर्फ यादें हैं। 
+                    लेकिन इन्हीं यादों में मैं जीता हूँ, और इन्हीं में आप को भी ले जाना चाहता हूँ।
+                </p>
+                <div class="bio-quote">
+                    "जब प्रेम खो गया, तो शब्द मिल गए<br>
+                    जब दिल टूट गया, तो कविता बन गई<br>
+                    अब मैं वो हूँ जो खुद को खोजता है<br>
+                    अपनी ही लिखी हुई पंक्तियों में"
+                </div>
+                <p>
+                    मैं प्रकृति के करीब रहता हूँ - क्योंकि वहीं मुझे सुकून मिलता है। 
+                    बारिश की बूंदें, सूखे पत्ते, अकेली रातें - यही मेरे साथी हैं। 
+                    और इन्हीं के बीच मैं लिखता हूँ वो कहानियाँ जो शायद आपके दिल को भी छू जाएँ।
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="fade-in">
+        <h2 class="section-title">सिनेमाई स्मृतियाँ | तस्वीरों में दर्द</h2>
+        <p class="section-subtitle">वो पल जो अब सिर्फ यादों में हैं</p>
+        
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1487147264018-f937fba0c817?w=800&q=80" alt="अकेली बारिश">
+                <div class="gallery-overlay">
+                    <h4>अकेली बारिश में</h4>
+                    <p>जब बादल रोते हैं, तो मैं भी साथ देता हूँ</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?w=800&q=80" alt="खोया रास्ता">
+                <div class="gallery-overlay">
+                    <h4>खोया रास्ता</h4>
+                    <p>वो मोड़ जहाँ से सब बदल गया</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1476362555312-ab9e108a0b7e?w=800&q=80" alt="सूर्यास्त की उदासी">
+                <div class="gallery-overlay">
+                    <h4>सूर्यास्त की उदासी</h4>
+                    <p>हर शाम याद दिलाती है वो आखिरी मुलाकात</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=800&q=80" alt="वीरान जंगल">
+                <div class="gallery-overlay">
+                    <h4>वीरान जंगल</h4>
+                    <p>अकेलापन भी एक साथी है</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1475274047050-1d0c0975c63e?w=800&q=80" alt="अधूरे सफर">
+                <div class="gallery-overlay">
+                    <h4>अधूरे सफर</h4>
+                    <p>कुछ रास्ते कभी पूरे नहीं होते</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=800&q=80" alt="तारों भरी रात">
+                <div class="gallery-overlay">
+                    <h4>तारों भरी रात</h4>
+                    <p>वो सपने जो अब सिर्फ आसमान में हैं</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Writings Section -->
+    <section id="writings" class="fade-in">
+        <h2 class="section-title">मेरी रचनाएँ | दिल की बातें</h2>
+        <p class="section-subtitle">शब्दों में ढली भावनाएँ</p>
+        
+        <div class="writings-grid">
+            <div class="writing-card">
+                <span class="category-icon">📝</span>
+                <h3>शेर-ओ-शायरी</h3>
+                <p>
+                    दो लाइनों में समाए हुए अनगिनत जज़्बात। हर शेर एक ज़ख्म है, 
+                    हर मिसरा एक आह है। यहाँ मिलेंगे वो अल्फाज़ जो दिल से निकले हैं।
+                </p>
+                <a href="writings-sher.html" class="read-more">पढ़िए शेर →</a>
+            </div>
+            
+            <div class="writing-card">
+                <span class="category-icon">🎭</span>
+                <h3>गज़लें</h3>
+                <p>
+                    उर्दू की सबसे खूबसूरत विधा में लिखी गईं वो गज़लें जो आपके दिल को छू जाएँगी। 
+                    हर शेर एक कहानी, हर रदीफ़ एक अहसास।
+                </p>
+                <a href="writings-ghazal.html" class="read-more">गज़लें सुनिए →</a>
+            </div>
+            
+            <div class="writing-card">
+                <span class="category-icon">🌸</span>
+                <h3>कविताएँ</h3>
+                <p>
+                    हिंदी की सरल भाषा में लिखी गईं वो कविताएँ जो हर दिल को समझ आती हैं। 
+                    प्रेम, दर्द, यादें - सब कुछ यहाँ है।
+                </p>
+                <a href="writings-kavita.html" class="read-more">कविताएँ पढ़ें →</a>
+            </div>
+            
+            <div class="writing-card">
+                <span class="category-icon">📖</span>
+                <h3>लघु कहानियाँ</h3>
+                <p>
+                    छोटी लेकिन दिल को छू जाने वाली कहानियाँ। हर कहानी एक सच्चाई है, 
+                    हर किरदार एक जानी-पहचानी शक्ल।
+                </p>
+                <a href="writings-stories.html" class="read-more">कहानियाँ पढ़ें →</a>
+            </div>
+            
+            <div class="writing-card">
+                <span class="category-icon">📚</span>
+                <h3>दीर्घ कथाएँ</h3>
+                <p>
+                    लंबे सफर, गहरे अहसास, और उलझी हुई कहानियाँ। यहाँ मिलेंगे वो आख्यान 
+                    जो आपको अपनी दुनिया में खींच लेंगे।
+                </p>
+                <a href="writings-long-stories.html" class="read-more">कथाएँ पढ़ें →</a>
+            </div>
+            
+            <div class="writing-card">
+                <span class="category-icon">📕</span>
+                <h3>उपन्यास</h3>
+                <p>
+                    पूरी ज़िन्दगी के अनुभव एक किताब में। खोए हुए प्रेम की पूरी कहानी, 
+                    शुरुआत से अंत तक।
+                </p>
+                <a href="writings-novels.html" class="read-more">उपन्यास →</a>
+            </div>
+            
+            <div class="writing-card">
+                <span class="category-icon">💝</span>
+                <h3>प्रेम पत्र</h3>
+                <p>
+                    दिल की गहराइयों से निकली वो बातें जो सिर्फ खास किसी के लिए हैं। 
+                    प्यार, माफ़ी, और सच्ची भावनाओं का संग्रह।
+                </p>
+                <a href="love-letter.html" class="read-more">प्रेम पत्र पढ़ें →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Literature Section -->
+    <section id="literature" class="fade-in">
+        <h2 class="section-title">भावनाओं का पुस्तकालय</h2>
+        <p class="section-subtitle">हर भावना के लिए साहित्य</p>
+        
+        <div class="literature-categories">
+            <div class="category-card">
+                <div class="category-icon">💔</div>
+                <h4>दर्द-ए-मोहब्बत</h4>
+                <p>टूटे दिलों की कहानियाँ</p>
+            </div>
+            
+            <div class="category-card">
+                <div class="category-icon">🌙</div>
+                <h4>तन्हाई</h4>
+                <p>अकेलेपन में लिखी रचनाएँ</p>
+            </div>
+            
+            <div class="category-card">
+                <div class="category-icon">🍂</div>
+                <h4>यादें</h4>
+                <p>बीते हुए पलों की कहानी</p>
+            </div>
+            
+            <div class="category-card">
+                <div class="category-icon">🌧️</div>
+                <h4>उदासी</h4>
+                <p>बारिश और आंसुओं का संगम</p>
+            </div>
+            
+            <div class="category-card">
+                <div class="category-icon">💭</div>
+                <h4>फ़लसफ़ा</h4>
+                <p>ज़िन्दगी के सवाल</p>
+            </div>
+            
+            <div class="category-card">
+                <div class="category-icon">🌅</div>
+                <h4>उम्मीद</h4>
+                <p>अँधेरे में भी रोशनी</p>
+            </div>
+            
+            <div class="category-card">
+                <div class="category-icon">🖤</div>
+                <h4>विरह</h4>
+                <p>जुदाई के गीत</p>
+            </div>
+            
+            <div class="category-card">
+                <div class="category-icon">🌺</div>
+                <h4>प्रकृति</h4>
+                <p>कुदरत के करीब</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 खोई यादों का संग्रहालय | सर्वाधिकार सुरक्षित</p>
+        <p style="margin-top: 1rem; font-style: italic; color: var(--text-muted);">
+            "जो लिखा है वो दिल से है, जो महसूस किया है वो सच्चा है"
+        </p>
+        <div class="social-links">
+            <a href="#" aria-label="Instagram">📷</a>
+            <a href="#" aria-label="Twitter">🐦</a>
+            <a href="#" aria-label="Email">✉️</a>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll reveal animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(element => {
+            observer.observe(element);
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

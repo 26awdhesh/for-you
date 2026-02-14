@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>उपन्यास | जहाँ नीलोफर की कहानी कभी खत्म नहीं होती</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital,wght@0,400;0,600;1,400&family=Hind:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --earth-dark: #2d1f1a;
+            --soil-brown: #4a3428;
+            --paper-cream: #faf8f1;
+            --ink-black: #1a1410;
+            --neelofar-deep: #3d5366;
+            --rust-fade: #7a5c47;
+            --gold-old: #a68860;
+        }
+
+        body {
+            font-family: 'Hind', sans-serif;
+            background: #faf8f1;
+            color: var(--ink-black);
+            line-height: 1.65;
+            overflow-x: hidden;
+        }
+
+        /* Subtle paper texture */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(74, 52, 40, 0.015) 2px, rgba(74, 52, 40, 0.015) 4px);
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.6;
+        }
+
+        /* Two Column Layout */
+        .page-wrapper {
+            display: flex;
+            min-height: 100vh;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Sidebar - Novel Names */
+        .sidebar {
+            width: 280px;
+            background: linear-gradient(180deg, #2d1f1a 0%, #3d2d22 100%);
+            position: fixed;
+            left: 0;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+            padding: 2.5rem 1.5rem;
+            border-right: 2px solid var(--gold-old);
+            box-shadow: 6px 0 30px rgba(0, 0, 0, 0.25);
+        }
+
+        .sidebar-header {
+            font-family: 'Tiro Devanagari Hindi', serif;
+            font-size: 1.6rem;
+            color: var(--gold-old);
+            margin-bottom: 0.8rem;
+            font-style: italic;
+            text-align: center;
+            border-bottom: 1px solid rgba(166, 136, 96, 0.3);
+            padding-bottom: 1.2rem;
+        }
+
+        .sidebar-tagline {
+            font-size: 0.85rem;
+            color: rgba(250, 248, 241, 0.6);
+            text-align: center;
+            margin-bottom: 2.5rem;
+            font-style: italic;
+            line-height: 1.5;
+        }
+
+        .novel-nav {
+            list-style: none;
+        }
+
+        .novel-nav-item {
+            margin-bottom: 1.8rem;
+            padding-bottom: 1.8rem;
+            border-bottom: 1px solid rgba(166, 136, 96, 0.15);
+        }
+
+        .novel-nav-link {
+            text-decoration: none;
+            display: block;
+            transition: all 0.3s ease;
+        }
+
+        .novel-nav-link:hover .nav-title {
+            color: var(--gold-old);
+            transform: translateX(5px);
+        }
+
+        .nav-title {
+            font-family: 'Tiro Devanagari Hindi', serif;
+            font-size: 1.2rem;
+            color: #faf8f1;
+            margin-bottom: 0.5rem;
+            font-style: italic;
+            transition: all 0.3s ease;
+        }
+
+        .nav-tagline {
+            font-size: 0.8rem;
+            color: rgba(250, 248, 241, 0.5);
+            font-style: italic;
+            line-height: 1.4;
+        }
+
+        /* Back to Portfolio Link */
+        .back-to-portfolio {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            color: #faf8f1;
+            background: rgba(166, 136, 96, 0.15);
+            padding: 0.8rem 1.2rem;
+            border-radius: 6px;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(166, 136, 96, 0.25);
+            font-size: 0.95rem;
+        }
+
+        .back-to-portfolio:hover {
+            background: rgba(166, 136, 96, 0.25);
+            transform: translateX(-3px);
+            border-color: var(--gold-old);
+        }
+
+        .back-to-portfolio span:first-child {
+            font-size: 1.2rem;
+        }
+
+        /* Main Content Area */
+        .main-content {
+            margin-left: 280px;
+            flex: 1;
+            padding: 0;
+        }
+
+        /* Hero Banner */
+        .hero-banner {
+            background: linear-gradient(135deg, rgba(61, 83, 102, 0.08) 0%, rgba(122, 92, 71, 0.06) 100%);
+            padding: 4rem 3rem 3rem;
+            border-bottom: 1px solid rgba(74, 52, 40, 0.15);
+        }
+
+        .hero-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .page-title {
+            font-family: 'Tiro Devanagari Hindi', serif;
+            font-size: 4.5rem;
+            color: var(--earth-dark);
+            margin-bottom: 1rem;
+            font-style: italic;
+            line-height: 1.1;
+        }
+
+        .page-soul {
+            font-family: 'Tiro Devanagari Hindi', serif;
+            font-size: 1.5rem;
+            color: var(--neelofar-deep);
+            font-style: italic;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        .hero-intro {
+            font-size: 1.05rem;
+            line-height: 1.65;
+            color: var(--soil-brown);
+            max-width: 1000px;
+        }
+
+        /* Content Section */
+        .content-area {
+            padding: 3.5rem 3rem;
+        }
+
+        .content-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Opening Statement */
+        .opening-statement {
+            background: white;
+            padding: 3rem;
+            margin-bottom: 4rem;
+            border-left: 3px solid var(--neelofar-deep);
+            box-shadow: 0 2px 8px rgba(45, 31, 26, 0.08);
+        }
+
+        .opening-statement p {
+            font-size: 1.05rem;
+            line-height: 1.65;
+            color: var(--ink-black);
+            text-align: justify;
+            margin-bottom: 1.2rem;
+            letter-spacing: -0.01em;
+        }
+
+        .opening-statement p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* First Letter - Big & Colored */
+        .opening-statement p:first-of-type::first-letter,
+        .novel-prose p:first-of-type::first-letter {
+            font-family: 'Tiro Devanagari Hindi', serif;
+            font-size: 4.5rem;
+            float: left;
+            line-height: 3.8rem;
+            margin: 0.2rem 1.2rem 0 0;
+            color: var(--neelofar-deep);
+            font-weight: 600;
+        }
+
+        /* Deep Quote Box */
+        .soul-echo {
+            background: linear-gradient(to right, rgba(61, 83, 102, 0.06) 0%, transparent 100%);
+            padding: 2.5rem;
+            margin: 3rem 0;
+            border-left: 3px solid var(--gold-old);
+            position: relative;
+        }
+
+        .soul-echo::before {
+            content: '"';
+            position: absolute;
+            top: -18px;
+            left: 25px;
+            font-size: 6rem;
+            color: rgba(61, 83, 102, 0.12);
+            font-family: Georgia, serif;
+            line-height: 1;
+        }
+
+        .soul-echo-text {
+            font-family: 'Tiro Devanagari Hindi', serif;
+            font-size: 1.3rem;
+            line-height: 1.7;
+            color: var(--earth-dark);
+            font-style: italic;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        /* Novel Card - Compact & Deep */
+        .novel-article {
+            background: white;
+            margin-bottom: 4.5rem;
+            border-top: 4px solid var(--neelofar-deep);
+            box-shadow: 0 3px 12px rgba(45, 31, 26, 0.1);
+        }
+
+        .novel-header-section {
+            background: linear-gradient(to bottom, rgba(61, 83, 102, 0.04) 0%, transparent 100%);
+            padding: 2.5rem 3rem 2rem;
+            border-bottom: 1px solid rgba(61, 83, 102, 0.1);
+        }
+
+        .novel-main-title {
+            font-family: 'Tiro Devanagari Hindi', serif;
+            font-size: 3rem;
+            color: var(--earth-dark);
+            margin-bottom: 0.8rem;
+            font-style: italic;
+            line-height: 1.2;
+        }
+
+        .novel-soul-line {
+            font-family: 'Tiro Devanagari Hindi', serif;
+            font-size: 1.15rem;
+            color: var(--neelofar-deep);
+            font-style: italic;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        .novel-body-section {
+            padding: 3rem;
+        }
+
+        .novel-prose p {
+            font-size: 1.05rem;
+            line-height: 1.65;
+            color: var(--ink-black);
+            text-align: justify;
+            margin-bottom: 1.2rem;
+            letter-spacing: -0.01em;
+        }
+
+        /* Character Box - Compact */
+        .characters-section {
+            background: linear-gradient(to right, rgba(61, 83, 102, 0.05) 0%, transparent 100%);
+            padding: 2rem;
+            margin: 2.5rem 0;
+            border-left: 3px solid var(--neelofar-deep);
+        }
+
+        .characters-heading {
+            font-family: 'Tiro Devanagari Hindi', serif;
+            font-size: 1.4rem;
+            color: var(--earth-dark);
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .character-entry {
+            margin-bottom: 1.3rem;
+        }
+
+        .character-entry:last-child {
+            margin-bottom: 0;
+        }
+
+        .character-name-text {
+            font-family: 'Tiro Devanagari Hindi', serif;
+            font-size: 1.15rem;
+            color: var(--neelofar-deep);
+            font-weight: 500;
+            margin-bottom: 0.4rem;
+        }
+
+        .character-detail {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: var(--soil-brown);
+            font-style: italic;
+        }
+
+        /* Scene Box - Emotional */
+        .scene-moment {
+            background: rgba(45, 31, 26, 0.03);
+            padding: 2.5rem;
+            margin: 2.5rem 0;
+            border: 1px solid rgba(122, 92, 71, 0.15);
+        }
+
+        .scene-marker {
+            font-family: 'Tiro Devanagari Hindi', serif;
+            font-size: 0.9rem;
+            color: var(--gold-old);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .scene-writing {
+            font-size: 1.05rem;
+            line-height: 1.65;
+            color: var(--ink-black);
+            font-style: italic;
+            text-align: justify;
+            letter-spacing: -0.01em;
+        }
+
+        /* Endless Truth Box */
+        .endless-box {
+            background: linear-gradient(135deg, rgba(45, 31, 26, 0.05) 0%, rgba(61, 68, 56, 0.05) 100%);
+            padding: 2.5rem;
+            margin: 2.5rem 0;
+            border-top: 2px solid var(--earth-dark);
+            border-bottom: 2px solid var(--earth-dark);
+        }
+
+        .endless-heading {
+            font-family: 'Tiro Devanagari Hindi', serif;
+            font-size: 1.4rem;
+            color: var(--earth-dark);
+            margin-bottom: 1.2rem;
+            text-align: center;
+            font-style: italic;
+        }
+
+        .endless-content {
+            font-size: 1.05rem;
+            line-height: 1.65;
+            color: var(--soil-brown);
+            text-align: center;
+            font-style: italic;
+        }
+
+        @media (max-width: 1024px) {
+            .sidebar {
+                display: none;
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 3rem;
+            }
+            
+            .novel-body-section {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <a href="portfolio.html" class="back-to-portfolio">
+            <span>←</span>
+            <span>मुख्य पृष्ठ</span>
+        </a>
+        
+        <h2 class="sidebar-header">उपन्यास</h2>
+        <p class="sidebar-tagline">धरती की गहराई से उठी कहानियाँ</p>
+        
+        <ul class="novel-nav">
+            <li class="novel-nav-item">
+                <a href="#novel-1" class="novel-nav-link">
+                    <div class="nav-title">धरती की आह</div>
+                    <div class="nav-tagline">जब नीलोफर ने ज़मीन से आखिरी बार बात की</div>
+                </a>
+            </li>
+            
+            <li class="novel-nav-item">
+                <a href="#novel-2" class="novel-nav-link">
+                    <div class="nav-title">जली हुई साँसें</div>
+                    <div class="nav-tagline">नीलिमा और वो शादी जो कभी हुई नहीं</div>
+                </a>
+            </li>
+            
+            <li class="novel-nav-item">
+                <a href="#novel-nav-link">
+                    <div class="nav-title">जड़ों का रोना</div>
+                    <div class="nav-tagline">नीलम का वो पेड़ जो सूख गया</div>
+                </a>
+            </li>
+            
+            <li class="novel-nav-item">
+                <a href="#novel-4" class="novel-nav-link">
+                    <div class="nav-title">बहती राख</div>
+                    <div class="nav-tagline">नीलू के आँसू जो नदी में घुल गए</div>
+                </a>
+            </li>
+            
+            <li class="novel-nav-item">
+                <a href="#novel-5" class="novel-nav-link">
+                    <div class="nav-title">मुरझाए फूल</div>
+                    <div class="nav-tagline">नीलोफर की खुशबू जो हवा में खो गई</div>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Hero -->
+        <div class="hero-banner">
+            <div class="hero-inner">
+                <h1 class="page-title">उपन्यास</h1>
+                <p class="page-soul">जहाँ नीलोफर, नीलिमा, नीलम और नीलू की कहानियाँ कभी खत्म नहीं होतीं</p>
+                <p class="hero-intro">
+                    ये कहानियाँ अंत नहीं चाहतीं। ये बस बहती रहती हैं—जैसे नदी, जैसे हवा, जैसे पुराना दर्द।
+                </p>
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div class="content-area">
+            <div class="content-inner">
+                <!-- Opening -->
+                <div class="opening-statement">
+                    <p>
+                        मैं वो उपन्यास लिखता हूँ जो पढ़ने वाले को बदल देते हैं। जो पन्ने पलटते-पलटते आपकी साँसों में घुल जाते हैं। जो खत्म होने के बाद भी दिल में बसे रहते हैं—एक भारीपन की तरह, एक अधूरेपन की तरह।
+                    </p>
+                    <p>
+                        हर उपन्यास में एक औरत है—नीलोफर, नीलिमा, नीलम, या नीलू। नाम अलग हैं, पर आत्मा एक है। वो औरत जो धरती से जुड़ी है, जो प्रकृति की भाषा समझती है, जो दर्द को शब्द नहीं देती पर जीती है। वो औरत जिसकी कहानी कभी पूरी नहीं होती—क्योंकि ज़िन्दगी के कुछ सवाल अनुत्तरित ही रह जाते हैं।
+                    </p>
+                    <p>
+                        मैं धीरे-धीरे लिखता हूँ। हर दृश्य को महसूस करता हूँ। हर पात्र के साथ जीता हूँ। क्योंकि मेरे उपन्यास जल्दबाज़ी में नहीं पढ़े जा सकते। उन्हें महसूस करना होता है—जैसे पहली बारिश, जैसे मिट्टी की महक, जैसे पुराने प्यार की याद।
+                    </p>
+                </div>
+
+                <div class="soul-echo">
+                    <p class="soul-echo-text">
+                        मेरे उपन्यासों में सुखांत नहीं होता। क्योंकि ज़िन्दगी में सुखांत नहीं होता। बस दर्द होता है—गहरा, लंबा, और खूबसूरत।
+                    </p>
+                </div>
+
+                <!-- Novel 1 -->
+                <article class="novel-article" id="novel-1">
+                    <div class="novel-header-section">
+                        <h2 class="novel-main-title">धरती की आह</h2>
+                        <p class="novel-soul-line">जब नीलोफर ने ज़मीन से आखिरी बात की</p>
+                    </div>
+                    
+                    <div class="novel-body-section">
+                        <div class="novel-prose">
+                            <p>
+                                नीलोफर धरती की बेटी है। उसके पैर जब खेत में पड़ते हैं, तो मिट्टी पहचान जाती है। उसके हाथ जब फसल छूते हैं, तो गेहूँ की बालियाँ झुक जाती हैं—प्यार से, सम्मान से। क्योंकि नीलोफर सिर्फ किसान नहीं है—वो धरती का हिस्सा है।
+                            </p>
+                            <p>
+                                पर एक दिन शहर वाले आते हैं। बड़े पैसे देते हैं। गाँव के लोग ललचा जाते हैं। पर नीलोफर नहीं। वो जानती है—ज़मीन बिकती नहीं, बिखरती है। जब धरती चली जाती है, तो रूह भी चली जाती है। पर गाँव वालों ने बेच दी। और नीलोफर... नीलोफर सिर्फ देखती रही।
+                            </p>
+                            <p>
+                                यह उपन्यास नीलोफर की लड़ाई है—शहर से नहीं, बदलाव से। यह लड़ाई वो हार जाएगी। क्योंकि कुछ लड़ाइयाँ हारने के लिए ही होती हैं। पर हार में भी गरिमा होती है। और नीलोफर वो गरिमा बचाकर रखती है—अपने अंत तक।
+                            </p>
+                        </div>
+
+                        <div class="characters-section">
+                            <h3 class="characters-heading">पात्र</h3>
+                            <div class="character-entry">
+                                <div class="character-name-text">नीलोफर</div>
+                                <p class="character-detail">वो औरत जो धरती की भाषा बोलती है। जिसके लिए खेत मंदिर है, फसल पूजा है।</p>
+                            </div>
+                            <div class="character-entry">
+                                <div class="character-name-text">अर्जुन</div>
+                                <p class="character-detail">नीलोफर का बेटा। शहर में पढ़ा, शहर का हो गया। अब गाँव अजनबी लगता है।</p>
+                            </div>
+                            <div class="character-entry">
+                                <div class="character-name-text">रामू काका</div>
+                                <p class="character-detail">बूढ़े किसान। अपने बैलों से ज़्यादा किसी से बात नहीं करते। आँखों में सदियों का दर्द है।</p>
+                            </div>
+                        </div>
+
+                        <div class="scene-moment">
+                            <div class="scene-marker">एक दृश्य • अध्याय तीन</div>
+                            <p class="scene-writing">
+                                नीलोफर खेत के बीचोंबीच खड़ी थी। सूरज ढल रहा था। आसमान नारंगी हो गया था—वैसा नारंगी जैसा पके गेहूँ। उसने मिट्टी उठाई। हाथों में रखी। महसूस की गर्माहट। फिर आँसू गिरे—धीरे-धीरे, बिना आवाज़ के। वो जानती थी—यह आखिरी बार है। कल जेसीबी आएगी। और ये मिट्टी, ये खेत, ये उसकी ज़िन्दगी—सब कंक्रीट में दफन हो जाएगी। पर आज... आज वो बस छूना चाहती थी। महसूस करना चाहती थी। क्योंकि कुछ चीज़ें खोने से पहले एक बार फिर से जी लेनी चाहिए।
+                            </p>
+                        </div>
+
+                        <div class="endless-box">
+                            <h3 class="endless-heading">यह कहानी कभी खत्म नहीं होती</h3>
+                            <p class="endless-content">
+                                नीलोफर हारती है, पर टूटती नहीं। ज़मीन चली जाती है, पर यादें रह जाती हैं। और यादें कभी नहीं बिकतीं। वे धरती में, हवा में, नीलोफर की साँसों में—हमेशा रहती हैं। यही उसकी जीत है। या शायद... शुरुआत है।
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Novel 2 -->
+                <article class="novel-article" id="novel-2">
+                    <div class="novel-header-section">
+                        <h2 class="novel-main-title">जली हुई साँसें</h2>
+                        <p class="novel-soul-line">नीलिमा और वो शादी जो कभी हुई नहीं</p>
+                    </div>
+                    
+                    <div class="novel-body-section">
+                        <div class="novel-prose">
+                            <p>
+                                नीलिमा हर सुबह उठती है और मुस्कुराती है—बहुत हल्की सी, बहुत उदास सी। क्योंकि वो जानती है आज का दिन भी कल जैसा होगा। वही घर, वही ख़ामोशी, वही दर्द।
+                            </p>
+                            <p>
+                                शादी हुए पंद्रह साल हो गए। पंद्रह साल एक ऐसे आदमी के साथ जो मौजूद है पर गायब है। जो बोलता है—हाँ, ना, ठीक है। बस। जो छूता है—पर ज़रूरत से, प्यार से नहीं। और नीलिमा चुपचाप जीती जाती है। रोज़ मरती है। रोज़ फिर से जीती है।
+                            </p>
+                            <p>
+                                यह उपन्यास नीलिमा की उस धीमी मौत की कहानी है जो रोज़ होती है। हर सुबह वो मरती है। हर शाम फिर मरती है। पर सुबह फिर उठती है—क्योंकि उम्मीद मरती नहीं। वो बस धीमी पड़ जाती है।
+                            </p>
+                        </div>
+
+                        <div class="characters-section">
+                            <h3 class="characters-heading">पात्र</h3>
+                            <div class="character-entry">
+                                <div class="character-name-text">नीलिमा</div>
+                                <p class="character-detail">एक औरत जो हर सुबह ज़िंदा होती है, हर शाम मरती है। उसका प्यार एकतरफा है।</p>
+                            </div>
+                            <div class="character-entry">
+                                <div class="character-name-text">विक्रम</div>
+                                <p class="character-detail">नीलिमा का पति। भावनाओं से खाली। बोलता है पर कुछ कहता नहीं। मौजूद है पर गायब है।</p>
+                            </div>
+                            <div class="character-entry">
+                                <div class="character-name-text">सूरज</div>
+                                <p class="character-detail">हाँ, सूरज भी पात्र है। क्योंकि नीलिमा के लिए सूरज ही साथी है। वही समझता है।</p>
+                            </div>
+                        </div>
+
+                        <div class="scene-moment">
+                            <div class="scene-marker">एक दृश्य • अध्याय छह</div>
+                            <p class="scene-writing">
+                                शाम के छह बजे थे। सूरज ढल रहा था। नीलिमा छत पर खड़ी थी। आसमान लाल था—खून जैसा। वो देख रही थी कैसे सूरज धीरे-धीरे क्षितिज में समा रहा है। और उसे लगा—वो भी ऐसे ही समा रही है। धीरे-धीरे। रोज़ थोड़ा-थोड़ा। एक दिन पूरी तरह डूब जाएगी। और किसी को पता भी नहीं चलेगा। क्योंकि सूरज तो रोज़ डूबता है। पर कुछ चीज़ें एक बार डूबती हैं, तो फिर कभी नहीं निकलतीं। उसने आँसू पोंछे। पर आँसू थमे नहीं। वे बहते रहे—जैसे नदी, जैसे दर्द।
+                            </p>
+                        </div>
+
+                        <div class="endless-box">
+                            <h3 class="endless-heading">यह कहानी कभी खत्म नहीं होती</h3>
+                            <p class="endless-content">
+                                नीलिमा आज भी हर सुबह उठती है। सूरज आज भी निकलता है। पर कुछ बदला नहीं। शायद कभी नहीं बदलेगा। यही उसकी नियति है। या शायद... शुरुआत है एक नई सुबह की। पर वो सुबह कब आएगी? कोई नहीं जानता।
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Closing -->
+                <div class="soul-echo">
+                    <p class="soul-echo-text">
+                        मेरे उपन्यास दर्द की कहानियाँ हैं। पर दर्द ही सबसे सच्ची भावना है। खुशी झूठी हो सकती है। पर दर्द हमेशा सच होता है।
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
